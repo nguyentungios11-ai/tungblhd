@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Đường An Toàn – Phòng Chống Bạo Lực Học Đường</title>
+    <meta name="description" content="Chung tay xây dựng môi trường học đường an toàn, thân thiện và nói không với bạo lực học đường. Đường dây nóng bảo vệ trẻ em 111 hoạt động 24/7.">
+
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1E3A8A',
+                            dark: '#172E6E',
+                            light: '#2B4FB3',
+                        },
+                        softblue: '#EFF6FF',
+                        emergency: {
+                            DEFAULT: '#EF4444',
+                            dark: '#DC2626',
+                            light: '#FEF2F2',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(30, 58, 138, 0.10)',
+                        'card': '0 4px 20px -2px rgba(30, 58, 138, 0.08)',
+                        'emergency': '0 10px 25px -5px rgba(239, 68, 68, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-white text-slate-700 antialiased selection:bg-blue-100 selection:text-primary overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- 1. STICKY NAVBAR                                                      -->
+    <!-- ===================================================================== -->
+    <header id="navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-blue-100/80 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3.5">
+                <!-- Logo thương hiệu -->
+                <a href="#top" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl p-1">
+                    <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm group-hover:bg-primary-light transition-colors duration-200">
+                        <!-- Shield Heart SVG Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M12 8.5c-1.1-1.3-3-1.1-3.7.4-.6 1.2-.1 2.7 1.1 3.7L12 15l2.6-2.4c1.2-1 1.7-2.5 1.1-3.7-.7-1.5-2.6-1.7-3.7-.4z" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-extrabold text-primary tracking-tight leading-tight">Học Đường An Toàn</span>
+                        <span class="text-[11px] font-medium text-slate-500 hidden sm:block">Chung tay đẩy lùi bạo lực</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
+                    <a href="#phan-loai" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary hover:bg-softblue transition-colors">Phân loại</a>
+                    <a href="#dau-hieu" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary hover:bg-softblue transition-colors">Dấu hiệu</a>
+                    <a href="#ung-pho" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary hover:bg-softblue transition-colors">Cách ứng phó</a>
+                    <a href="#trac-nghiem" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary hover:bg-softblue transition-colors">Trắc nghiệm</a>
+                    <a href="#tro-giup" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary hover:bg-softblue transition-colors">Trợ giúp</a>
+                </nav>
+
+                <!-- Emergency CTA + Mobile Menu Toggle -->
+                <div class="flex items-center gap-2.5">
+                    <a href="#tro-giup" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emergency hover:bg-emergency-dark text-white text-sm font-bold shadow-emergency transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        <span>Cần trợ giúp?</span>
+                    </a>
+
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-primary bg-softblue hover:bg-blue-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <svg id="icon-hamburger" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="6" x2="20" y2="6"></line>
+                            <line x1="4" y1="12" x2="20" y2="12"></line>
+                            <line x1="4" y1="18" x2="20" y2="18"></line>
+                        </svg>
+                        <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-blue-100 bg-white shadow-lg">
+            <nav class="px-4 pt-3 pb-5 space-y-1.5" aria-label="Điều hướng di động">
+                <a href="#phan-loai" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softblue hover:text-primary transition-colors">Phân loại bạo lực</a>
+                <a href="#dau-hieu" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softblue hover:text-primary transition-colors">Dấu hiệu &amp; Hệ quả</a>
+                <a href="#ung-pho" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softblue hover:text-primary transition-colors">Cách ứng phó</a>
+                <a href="#trac-nghiem" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softblue hover:text-primary transition-colors">Trắc nghiệm tình huống</a>
+                <a href="#tro-giup" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softblue hover:text-primary transition-colors">Góc hỗ trợ &amp; Chia sẻ ẩn danh</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ================================================================= -->
+        <!-- 2. HERO SECTION                                                   -->
+        <!-- ================================================================= -->
+        <section class="relative overflow-hidden bg-gradient-to-b from-softblue via-blue-50/40 to-white pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+            <!-- Decorative subtle background blobs -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-200/35 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-1/2 -left-24 w-72 h-72 rounded-full bg-blue-100/60 blur-3xl"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Nội dung chính bên trái -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blue-200/80 shadow-sm text-primary text-xs sm:text-sm font-semibold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            <span>Vì một môi trường giáo dục thân thiện &amp; tôn trọng</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-[1.2] mb-6">
+                            Chung Tay Xây Dựng Học Đường An Toàn –
+                            <span class="text-blue-700">Nói Không Với Bạo Lực</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                            Mỗi học sinh đều xứng đáng được đến trường trong niềm vui, sự bình an và tôn trọng. Hãy lắng nghe bằng trái tim, lên tiếng đúng lúc và đồng hành cùng nhau để không một ai phải chịu tổn thương trong im lặng.
+                        </p>
+
+                        <!-- Hai nút CTA chính -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 sm:gap-4">
+                            <a href="#ung-pho" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-base shadow-soft transition-all duration-200 hover:-translate-y-0.5">
+                                <span>Tìm hiểu kỹ năng ứng phó</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                            <a href="#tro-giup" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emergency hover:bg-emergency-dark text-white font-bold text-base shadow-emergency transition-all duration-200 hover:-translate-y-0.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                                <span>Đường dây nóng 111</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Khối trực quan & thông điệp tin cậy bên phải -->
+                    <div class="lg:col-span-5">
+                        <div class="relative bg-white rounded-3xl p-6 sm:p-8 border border-blue-100 shadow-soft">
+                            <!-- Minh họa SVG nhân văn: Vòng tay bảo vệ & khiên an toàn -->
+                            <div class="rounded-2xl bg-softblue p-6 mb-6 flex items-center justify-between gap-4 border border-blue-100">
+                                <div>
+                                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-white px-3 py-1 rounded-full mb-2.5 shadow-sm">Cam kết an toàn</span>
+                                    <h2 class="text-xl font-extrabold text-primary leading-snug">Lên tiếng không phải là yếu đuối, mà là bản lĩnh bảo vệ chính mình.</h2>
+                                </div>
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-primary text-white flex items-center justify-center shadow-md">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        <path d="m9 12 2 2 4-4"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- 3 Khối thống kê / Thông điệp trực quan -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5">
+                                <div class="flex items-center gap-4 p-4 rounded-2xl bg-emergency-light/70 border border-red-100">
+                                    <div class="w-12 h-12 rounded-xl bg-emergency text-white flex items-center justify-center font-extrabold text-lg shrink-0">
+                                        111
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm sm:text-base">Hỗ trợ miễn phí 24/7</p>
+                                        <p class="text-xs sm:text-sm text-slate-600">Tổng đài Quốc gia Bảo vệ Trẻ em</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-4 p-4 rounded-2xl bg-softblue/80 border border-blue-100">
+                                    <div class="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+                                        100%
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm sm:text-base">Bảo mật danh tính</p>
+                                        <p class="text-xs sm:text-sm text-slate-600">An toàn tuyệt đối khi gửi chia sẻ ẩn danh</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-4 p-4 rounded-2xl bg-softblue/80 border border-blue-100">
+                                    <div class="w-12 h-12 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="9" cy="7" r="4"/>
+                                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm sm:text-base">Hành động ngay hôm nay</p>
+                                        <p class="text-xs sm:text-sm text-slate-600">Cùng thầy cô, gia đình bảo vệ bạn bè</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. NHẬN DIỆN 4 HÌNH THỨC BẠO LỰC HỌC ĐƯỜNG                        -->
+        <!-- ================================================================= -->
+        <section id="phan-loai" class="py-16 sm:py-24 bg-white scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="reveal opacity-0 translate-y-6 transition-all duration-700 max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-softblue text-primary text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">
+                        Nhận diện đúng để phòng ngừa
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary mb-4">
+                        4 Hình Thức Bạo Lực Học Đường Phổ Biến
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Bạo lực học đường không chỉ là những vết thương nhìn thấy trên cơ thể. Nhiều tổn thương tinh thần âm thầm diễn ra mỗi ngày nhưng để lại hậu quả vô cùng nặng nề.
+                    </p>
+                </div>
+
+                <!-- 4 Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Card 1: Bạo lực thể chất -->
+                    <article class="reveal opacity-0 translate-y-6 transition-all duration-700 group bg-white rounded-2xl p-6 sm:p-7 border border-blue-100 shadow-card hover:shadow-soft hover:border-blue-300 hover:-translate-y-1.5 flex flex-col">
+                        <div class="w-14 h-14 rounded-2xl bg-softblue text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/>
+                                <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/>
+                                <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/>
+                                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary mb-3">Bạo lực thể chất</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4 flex-1">
+                            Các hành vi cố ý gây đau đớn hoặc xâm hại trực tiếp đến cơ thể và tài sản cá nhân của người khác.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-600 pt-4 border-t border-slate-100">
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Đánh đập, xô đẩy, ngáng chân, giật tóc</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Cố tình làm hư hỏng hoặc lấy cắp đồ dùng</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Trấn lột tiền bạc, ép làm việc sai trái</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Card 2: Bạo lực tinh thần / lời nói -->
+                    <article class="reveal opacity-0 translate-y-6 transition-all duration-700 delay-100 group bg-white rounded-2xl p-6 sm:p-7 border border-blue-100 shadow-card hover:shadow-soft hover:border-blue-300 hover:-translate-y-1.5 flex flex-col">
+                        <div class="w-14 h-14 rounded-2xl bg-softblue text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                <line x1="9" y1="9" x2="15" y2="9"/>
+                                <line x1="9" y1="13" x2="13" y2="13"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary mb-3">Bạo lực tinh thần &amp; lời nói</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4 flex-1">
+                            Sử dụng ngôn từ hoặc thái độ ác ý lặp đi lặp lại nhằm hạ thấp danh dự, làm tổn thương lòng tự trọng.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-600 pt-4 border-t border-slate-100">
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Chế giễu ngoại hình, hoàn cảnh gia đình</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Đặt biệt danh xúc phạm, lăng mạ, chửi bới</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Đe dọa, uy hiếp gây hoang mang lo sợ</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Card 3: Bạo lực mạng (Cyberbullying) -->
+                    <article class="reveal opacity-0 translate-y-6 transition-all duration-700 delay-200 group bg-white rounded-2xl p-6 sm:p-7 border border-blue-100 shadow-card hover:shadow-soft hover:border-blue-300 hover:-translate-y-1.5 flex flex-col">
+                        <div class="w-14 h-14 rounded-2xl bg-softblue text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                                <line x1="12" y1="18" x2="12.01" y2="18"/>
+                                <path d="M9 8h6"/>
+                                <path d="M9 12h4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary mb-3">Bạo lực mạng (Cyberbullying)</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4 flex-1">
+                            Hành vi tấn công qua mạng xã hội, tin nhắn hoặc diễn đàn trực tuyến với tốc độ lan truyền nhanh chóng.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-600 pt-4 border-t border-slate-100">
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Lập nhóm nói xấu, bôi nhọ trên mạng xã hội</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Chụp lén, cắt ghép, phát tán ảnh/video nhạy cảm</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Nhắn tin quấy rối, bình luận ác ý liên tục</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Card 4: Cô lập xã hội -->
+                    <article class="reveal opacity-0 translate-y-6 transition-all duration-700 delay-300 group bg-white rounded-2xl p-6 sm:p-7 border border-blue-100 shadow-card hover:shadow-soft hover:border-blue-300 hover:-translate-y-1.5 flex flex-col">
+                        <div class="w-14 h-14 rounded-2xl bg-softblue text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="8.5" cy="7" r="4"/>
+                                <line x1="18" y1="8" x2="23" y2="13"/>
+                                <line x1="23" y1="8" x2="18" y2="13"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary mb-3">Cô lập xã hội</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4 flex-1">
+                            Cố tình đẩy một học sinh ra khỏi tập thể, phá hoại các mối quan hệ bạn bè khiến nạn nhân rơi vào đơn độc.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-600 pt-4 border-t border-slate-100">
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Kêu gọi cả lớp tẩy chay, phớt lờ không trò chuyện</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Lan truyền tin đồn thất thiệt để hạ uy tín</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                                <span>Cố tình loại trừ khỏi nhóm học tập, vui chơi</span>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. DẤU HIỆU NHẬN BIẾT & HỆ QUẢ                                    -->
+        <!-- ================================================================= -->
+        <section id="dau-hieu" class="py-16 sm:py-24 bg-softblue scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal opacity-0 translate-y-6 transition-all duration-700 max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white text-primary text-xs sm:text-sm font-bold uppercase tracking-wider mb-3 shadow-sm">
+                        Quan sát &amp; Thấu hiểu kịp thời
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary mb-4">
+                        Dấu Hiệu Nhận Biết Sớm &amp; Hệ Quả Lâu Dài
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Nhiều nạn nhân thường im lặng vì sợ bị trả thù hoặc xấu hổ. Việc phát hiện sớm những thay đổi bất thường sẽ giúp ngăn chặn kịp thời những tổn thương khó hàn gắn.
+                    </p>
+                </div>
+
+                <!-- 2 Cột đối xứng -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Cột 1: Dấu hiệu nhận biết sớm -->
+                    <div class="reveal opacity-0 translate-y-6 transition-all duration-700 bg-white rounded-3xl p-6 sm:p-8 lg:p-9 border border-blue-100 shadow-card flex flex-col">
+                        <div class="flex items-center gap-4 mb-6 pb-5 border-b border-blue-100">
+                            <div class="w-13 h-13 p-3 rounded-2xl bg-softblue text-primary shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-primary">Dấu hiệu nhận biết sớm</h3>
+                                <p class="text-sm text-slate-500 mt-0.5">Những biểu hiện cảnh báo học sinh đang cần giúp đỡ</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 flex-1">
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-softblue/60">
+                                <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm sm:text-base">Sợ đến trường, né tránh lớp học</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Thường xuyên than đau đầu, đau bụng vào buổi sáng để xin nghỉ học hoặc muốn chuyển trường.</p>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-softblue/60">
+                                <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm sm:text-base">Kết quả học tập giảm sút đột ngột</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Mất tập trung trong giờ học, không còn hứng thú với các hoạt động ngoại khóa từng yêu thích.</p>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-softblue/60">
+                                <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm sm:text-base">Vết thương hoặc đồ dùng hư hỏng bất thường</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Xuất hiện vết bầm tím, trầy xước không rõ nguyên nhân; quần áo rách, sách vở hay tiền tiêu vặt thường xuyên mất tích.</p>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-softblue/60">
+                                <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm sm:text-base">Thu mình, lo âu và rối loạn giấc ngủ</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Ít chia sẻ với gia đình, hay giật mình khi có tin nhắn điện thoại, dễ cáu gắt, mất ngủ hoặc gặp ác mộng.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Cột 2: Hệ quả lâu dài -->
+                    <div class="reveal opacity-0 translate-y-6 transition-all duration-700 delay-150 bg-white rounded-3xl p-6 sm:p-8 lg:p-9 border border-blue-100 shadow-card flex flex-col">
+                        <div class="flex items-center gap-4 mb-6 pb-5 border-b border-blue-100">
+                            <div class="w-13 h-13 p-3 rounded-2xl bg-primary text-white shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                    <line x1="12" y1="9" x2="12" y2="13"/>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-primary">Hệ quả lâu dài</h3>
+                                <p class="text-sm text-slate-500 mt-0.5">Tác động sâu sắc nếu không được can thiệp kịp thời</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 flex-1">
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="w-6 h-6 rounded-full bg-blue-100 text-primary flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs">
+                                    01
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm sm:text-base">Tổn thương tâm lý &amp; trầm cảm kéo dài</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Nạn nhân dễ rơi vào trạng thái rối loạn lo âu, trầm cảm, ám ảnh tâm lý và thậm chí có suy nghĩ tự làm hại bản thân.</p>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="w-6 h-6 rounded-full bg-blue-100 text-primary flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs">
+                                    02
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm sm:text-base">Mất niềm tin vào bản thân và xã hội</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Hình thành tâm lý tự ti, mặc cảm, khó mở lòng kết bạn và gặp rào cản lớn khi hòa nhập cộng đồng về sau.</p>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="w-6 h-6 rounded-full bg-blue-100 text-primary flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs">
+                                    03
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm sm:text-base">Suy giảm sức khỏe thể chất &amp; học vấn</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Căng thẳng triền miên gây suy nhược cơ thể, rối loạn ăn uống, bỏ học giữa chừng và ảnh hưởng trực tiếp tới tương lai.</p>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="w-6 h-6 rounded-full bg-blue-100 text-primary flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs">
+                                    04
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm sm:text-base">Tác động tiêu cực đến cả người gây bạo lực</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Nếu không được uốn nắn, người bắt nạt dễ hình thành thói quen giải quyết mâu thuẫn bằng bạo lực và đối mặt với rủi ro pháp lý.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. CẨM NANG ỨNG PHÓ VỚI TAB TƯƠNG TÁC                             -->
+        <!-- ================================================================= -->
+        <section id="ung-pho" class="py-16 sm:py-24 bg-white scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal opacity-0 translate-y-6 transition-all duration-700 max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-softblue text-primary text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">
+                        Hành động đúng – An toàn cho tất cả
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary mb-4">
+                        Cẩm Nang Ứng Phó Theo Từng Vai Trò
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Chọn vai trò của bạn để xem các bước xử lý cụ thể, an toàn và hiệu quả nhất khi đối mặt với tình huống bạo lực học đường.
+                    </p>
+                </div>
+
+                <!-- Tab Buttons -->
+                <div class="reveal opacity-0 translate-y-6 transition-all duration-700 flex flex-col sm:flex-row justify-center gap-3 mb-8" role="tablist" aria-label="Vai trò ứng phó bạo lực học đường">
+                    <button type="button" role="tab" id="tab-btn-victim" aria-selected="true" aria-controls="tab-panel-victim" data-tab="victim"
+                        class="tab-btn flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base transition-all duration-200 bg-primary text-white shadow-soft">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span>Khi bạn là nạn nhân</span>
+                    </button>
+
+                    <button type="button" role="tab" id="tab-btn-witness" aria-selected="false" aria-controls="tab-panel-witness" data-tab="witness"
+                        class="tab-btn flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base transition-all duration-200 bg-softblue text-primary hover:bg-blue-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <span>Khi bạn là người chứng kiến</span>
+                    </button>
+
+                    <button type="button" role="tab" id="tab-btn-adults" aria-selected="false" aria-controls="tab-panel-adults" data-tab="adults"
+                        class="tab-btn flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base transition-all duration-200 bg-softblue text-primary hover:bg-blue-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <span>Dành cho phụ huynh &amp; giáo viên</span>
+                    </button>
+                </div>
+
+                <!-- Tab Content Container -->
+                <div class="reveal opacity-0 translate-y-6 transition-all duration-700 bg-softblue/70 rounded-3xl p-6 sm:p-8 lg:p-10 border border-blue-100 shadow-card">
+                    <!-- Panel 1: Khi bạn là nạn nhân -->
+                    <div id="tab-panel-victim" role="tabpanel" aria-labelledby="tab-btn-victim" class="tab-panel transition-opacity duration-300">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7 pb-5 border-b border-blue-200/70">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-primary">5 Bước Tự Bảo Vệ Khi Bạn Bị Bắt Nạt</h3>
+                                <p class="text-slate-600 text-sm sm:text-base mt-1">Hãy nhớ rằng bạn không có lỗi và bạn hoàn toàn có quyền được an toàn.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 self-start px-3.5 py-1.5 rounded-full bg-white text-primary text-xs font-bold border border-blue-200">
+                                Ưu tiên số 1: An toàn của bạn
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                            <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">01</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Giữ bình tĩnh &amp; rời nơi nguy hiểm</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Không kích động hay đôi co trực diện khi đối phương hung hăng. Hãy nhanh chóng di chuyển tới nơi đông người, phòng giáo viên hoặc cổng bảo vệ.</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">02</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Tuyệt đối không tự trách mình</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Không ai có quyền làm tổn thương bạn vì ngoại hình, tính cách hay hoàn cảnh. Lỗi hoàn toàn thuộc về hành vi sai trái của kẻ bắt nạt.</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">03</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Lưu giữ đầy đủ bằng chứng</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Đặc biệt với bạo lực mạng: hãy chụp ảnh màn hình tin nhắn, bình luận, tài khoản xúc phạm và ghi lại rõ ngày giờ, địa điểm xảy ra sự việc.</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">04</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Chia sẻ ngay với người đáng tin cậy</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Đừng chịu đựng một mình. Hãy kể trung thực sự việc cho bố mẹ, thầy cô chủ nhiệm, anh chị hoặc người thân mà bạn cảm thấy tin tưởng nhất.</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm md:col-span-2 lg:col-span-2 flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emergency text-white font-extrabold text-sm mb-3">05</span>
+                                    <h4 class="font-bold text-primary text-base mb-1.5">Tìm đến chuyên gia tâm lý hoặc Đường dây nóng 111</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">Nếu bạn cảm thấy bế tắc, lo sợ hoặc không biết bắt đầu chia sẻ từ đâu, hãy gọi ngay Tổng đài 111 (miễn phí 24/7) hoặc gửi chia sẻ ẩn danh ngay tại trang web này để được chuyên gia đồng hành.</p>
+                                </div>
+                                <div class="mt-4">
+                                    <a href="#tro-giup" class="inline-flex items-center gap-1.5 text-sm font-bold text-emergency hover:text-emergency-dark">
+                                        <span>Đi tới góc hỗ trợ khẩn cấp</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Khi bạn là người chứng kiến -->
+                    <div id="tab-panel-witness" role="tabpanel" aria-labelledby="tab-btn-witness" class="tab-panel hidden transition-opacity duration-300">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7 pb-5 border-b border-blue-200/70">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-primary">4 Hành Động Dũng Cảm Của Người Chứng Kiến</h3>
+                                <p class="text-slate-600 text-sm sm:text-base mt-1">Sự thờ ơ vô tình tiếp tay cho cái xấu – Một hành động đúng lúc của bạn có thể bảo vệ cả một người bạn.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 self-start px-3.5 py-1.5 rounded-full bg-white text-primary text-xs font-bold border border-blue-200">
+                                Không cổ vũ – Không im lặng
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">01</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Không cổ vũ, quay phim hay phát tán video</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Việc đứng xem, hò reo hay quay clip đăng lên mạng sẽ làm vết thương của nạn nhân nặng nề gấp bội và có thể vi phạm pháp luật về xâm phạm danh dự.</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">02</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Can thiệp an toàn nếu đủ điều kiện</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Không tự ý dùng bạo lực để đáp trả. Bạn có thể rủ thêm nhiều bạn khác cùng đứng ra ngăn cản, đánh lạc hướng hoặc kéo bạn bị bắt nạt rời khỏi khu vực đó.</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">03</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Báo ngay cho giáo viên, bảo vệ hoặc người lớn</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Nếu tình huống nguy hiểm hoặc có xô xát, hãy lập tức chạy đi gọi thầy cô gần nhất, phòng bảo vệ hoặc Ban giám hiệu. Báo tin để cứu bạn là hành động văn minh, không phải "mách lẻo".</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">04</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Ở bên động viên và đồng hành cùng nạn nhân</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Sau sự việc, hãy hỏi thăm, ngồi cùng bàn, đi về chung hoặc lắng nghe bạn chia sẻ. Sự hiện diện tử tế của bạn giúp nạn nhân cảm thấy mình không hề đơn độc.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Dành cho phụ huynh & giáo viên -->
+                    <div id="tab-panel-adults" role="tabpanel" aria-labelledby="tab-btn-adults" class="tab-panel hidden transition-opacity duration-300">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7 pb-5 border-b border-blue-200/70">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-primary">4 Nguyên Tắc Đồng Hành Dành Cho Phụ Huynh &amp; Giáo Viên</h3>
+                                <p class="text-slate-600 text-sm sm:text-base mt-1">Người lớn là điểm tựa vững chắc nhất giúp trẻ vượt qua sang chấn và xây dựng văn hóa học đường lành mạnh.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 self-start px-3.5 py-1.5 rounded-full bg-white text-primary text-xs font-bold border border-blue-200">
+                                Lắng nghe – Minh bạch – Bảo vệ
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">01</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Lắng nghe bằng sự thấu cảm, không phán xét</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Tránh những câu như "Sao con hiền quá vậy?" hay "Tại con trêu bạn trước phải không?". Hãy khẳng định với trẻ rằng bạn tin tưởng và luôn ở bên bảo vệ trẻ.</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">02</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Ghi nhận sự việc khách quan &amp; đầy đủ</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Bình tĩnh tổng hợp thông tin: thời gian, địa điểm, người liên quan, nhân chứng và lưu lại toàn bộ bằng chứng vật lý hoặc dữ liệu số để làm căn cứ giải quyết.</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">03</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Phối hợp chặt chẽ giữa gia đình &amp; nhà trường</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Trao đổi trực tiếp, xây dựng và tôn trọng lẫn nhau với Ban giám hiệu, giáo viên chủ nhiệm và phòng tâm lý học đường thay vì tự ý đối chất gây căng thẳng thêm.</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-100 shadow-sm">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white font-extrabold text-sm mb-3">04</span>
+                                <h4 class="font-bold text-primary text-base mb-1.5">Bảo vệ an toàn &amp; giáo dục kỹ năng thấu cảm</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Đảm bảo an toàn tâm lý và thể chất cho nạn nhân trong thời gian dài; đồng thời giáo dục học sinh về tôn trọng sự khác biệt, kiểm soát cảm xúc và giải quyết xung đột hòa bình.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. MINI QUIZ TÌNH HUỐNG TƯƠNG TÁC (5 CÂU HỎI)                     -->
+        <!-- ================================================================= -->
+        <section id="trac-nghiem" class="py-16 sm:py-24 bg-softblue scroll-mt-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal opacity-0 translate-y-6 transition-all duration-700 text-center mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white text-primary text-xs sm:text-sm font-bold uppercase tracking-wider mb-3 shadow-sm">
+                        Thực hành kỹ năng thực tế
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary mb-4">
+                        Trắc Nghiệm Tình Huống: Bạn Sẽ Xử Lý Ra Sao?
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto">
+                        Hoàn thành 5 tình huống thực tế dưới đây để kiểm tra phản xạ ứng phó an toàn và nhận giải thích chi tiết ngay sau mỗi lựa chọn.
+                    </p>
+                </div>
+
+                <!-- Quiz Card -->
+                <div class="reveal opacity-0 translate-y-6 transition-all duration-700 bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-blue-100 shadow-soft">
+                    <!-- Quiz Active Container -->
+                    <div id="quiz-container">
+                        <!-- Thanh tiến trình -->
+                        <div class="mb-7">
+                            <div class="flex items-center justify-between text-sm font-bold text-primary mb-2.5">
+                                <span id="quiz-step-label">Câu 1 / 5</span>
+                                <span id="quiz-score-live" class="text-slate-500 font-semibold">Điểm hiện tại: 0</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-softblue rounded-full overflow-hidden">
+                                <div id="quiz-progress-bar" class="h-full bg-primary rounded-full transition-all duration-500" style="width: 20%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Câu hỏi -->
+                        <div class="mb-6">
+                            <span id="quiz-category" class="inline-block px-3 py-1 rounded-lg bg-softblue text-primary text-xs font-bold mb-3">Tình huống thực tế</span>
+                            <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+                                <!-- Nội dung câu hỏi được render bằng JS -->
+                            </h3>
+                        </div>
+
+                        <!-- Danh sách đáp án -->
+                        <div id="quiz-options" class="space-y-3 mb-6">
+                            <!-- Các nút đáp án được render bằng JS -->
+                        </div>
+
+                        <!-- Hộp giải thích ngay sau khi chọn -->
+                        <div id="quiz-feedback" class="hidden rounded-2xl p-4 sm:p-5 mb-6 border text-sm sm:text-base leading-relaxed">
+                            <div class="flex items-start gap-3">
+                                <div id="quiz-feedback-icon" class="shrink-0 mt-0.5"></div>
+                                <div>
+                                    <p id="quiz-feedback-title" class="font-bold mb-1"></p>
+                                    <p id="quiz-feedback-text" class="text-slate-700"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nút chuyển câu -->
+                        <div class="flex justify-end">
+                            <button id="quiz-next-btn" type="button" class="hidden inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-sm sm:text-base shadow-sm transition-all duration-200">
+                                <span id="quiz-next-label">Câu tiếp theo</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Result Screen -->
+                    <div id="quiz-result" class="hidden text-center py-4">
+                        <div id="quiz-result-badge" class="w-20 h-20 mx-auto rounded-3xl bg-softblue text-primary flex items-center justify-center mb-5 shadow-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="7"/>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-1">Kết quả của bạn</p>
+                        <h3 id="quiz-final-score" class="text-3xl sm:text-4xl font-extrabold text-primary mb-3">5 / 5 điểm</h3>
+                        <p id="quiz-result-message" class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-8"></p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                            <button id="quiz-restart-btn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-base shadow-soft transition-all duration-200 w-full sm:w-auto">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="1 4 1 10 7 10"/>
+                                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                                </svg>
+                                <span>Làm lại bài trắc nghiệm</span>
+                            </button>
+                            <a href="#tro-giup" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-softblue hover:bg-blue-100 text-primary font-bold text-base transition-colors w-full sm:w-auto">
+                                <span>Xem kênh hỗ trợ tâm lý</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 7. GÓC HỖ TRỢ KHẨN CẤP & GỬI CHIA SẺ ẨN DANH                     -->
+        <!-- ================================================================= -->
+        <section id="tro-giup" class="py-16 sm:py-24 bg-white scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal opacity-0 translate-y-6 transition-all duration-700 max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emergency-light text-emergency text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">
+                        Hỗ trợ 24/7 &amp; Bảo mật tuyệt đối
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary mb-4">
+                        Góc Hỗ Trợ &amp; Chia Sẻ Ẩn Danh
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Nếu bạn hoặc bạn bè đang gặp nguy hiểm, bị đe dọa hoặc cần một nơi an toàn để trút bầu tâm sự, đừng ngần ngại liên hệ ngay hôm nay.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- CỘT TRÁI: Tổng đài 111 & Phòng Tư vấn Tâm lý -->
+                    <div class="lg:col-span-5 space-y-6 reveal opacity-0 translate-y-6 transition-all duration-700">
+                        <!-- Thẻ nổi bật Đường dây nóng 111 (nhấn màu đỏ cam #EF4444) -->
+                        <div class="rounded-3xl p-6 sm:p-8 bg-white border-2 border-emergency shadow-emergency relative overflow-hidden">
+                            <div class="absolute top-0 right-0 px-4 py-1.5 bg-emergency text-white text-xs font-extrabold rounded-bl-2xl">
+                                KHẨN CẤP 24/7
+                            </div>
+
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-14 h-14 rounded-2xl bg-emergency text-white flex items-center justify-center shrink-0 shadow-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-emergency">Tổng đài Quốc gia Bảo vệ Trẻ em</p>
+                                    <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Số 111</h3>
+                                </div>
+                            </div>
+
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
+                                Kênh tiếp nhận thông tin, tư vấn tâm lý và kết nối can thiệp khẩn cấp chính thức trên toàn quốc khi trẻ em, học sinh bị bạo lực hoặc xâm hại.
+                            </p>
+
+                            <ul class="space-y-2.5 text-sm font-medium text-slate-700 mb-6">
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-emergency-light text-emergency flex items-center justify-center shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                    </span>
+                                    <span>Hoàn toàn <strong>miễn phí cước gọi</strong> từ mọi thuê bao</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-emergency-light text-emergency flex items-center justify-center shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                    </span>
+                                    <span>Hoạt động liên tục <strong>24/7</strong> kể cả ngày lễ, Tết</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-emergency-light text-emergency flex items-center justify-center shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                    </span>
+                                    <span><strong>Bảo mật thông tin</strong> người gọi tuyệt đối</span>
+                                </li>
+                            </ul>
+
+                            <a href="tel:111" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-emergency hover:bg-emergency-dark text-white font-extrabold text-base shadow-emergency transition-all duration-200 hover:-translate-y-0.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <span>Gọi ngay Tổng đài 111</span>
+                            </a>
+                        </div>
+
+                        <!-- Thẻ Phòng Tư vấn Tâm lý Học đường & Lời nhắn -->
+                        <div class="rounded-3xl p-6 sm:p-7 bg-softblue border border-blue-100">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-extrabold text-primary">Phòng Tư Vấn Tâm Lý Học Đường</h3>
+                                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                        Hãy tìm đến phòng Tham vấn tâm lý tại trường, thầy cô chủ nhiệm hoặc Tổng phụ trách Đội/Đoàn trường. Mọi buổi trò chuyện đều được giữ kín theo nguyên tắc đạo đức nghề nghiệp.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="rounded-2xl bg-white p-4 border border-blue-100">
+                                <p class="text-primary font-bold text-sm sm:text-base mb-1">Bạn không đơn độc!</p>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    Dù chuyện gì đang xảy ra, luôn có những người sẵn sàng lắng nghe không phán xét và đứng về phía sự an toàn của bạn.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CỘT PHẢI: Form Gửi chia sẻ / Phản ánh ẩn danh -->
+                    <div class="lg:col-span-7 reveal opacity-0 translate-y-6 transition-all duration-700 delay-150">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-9 border border-blue-100 shadow-soft">
+                            <div class="mb-6">
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-primary mb-1.5">
+                                    Gửi Chia Sẻ / Phản Ánh Ẩn Danh
+                                </h3>
+                                <p class="text-sm sm:text-base text-slate-600">
+                                    Bạn không cần ghi tên thật. Mọi thông tin bạn gửi đều giúp nhà trường và chuyên gia tâm lý kịp thời hỗ trợ.
+                                </p>
+                            </div>
+
+                            <!-- Form nhập liệu -->
+                            <form id="anonymous-form" novalidate class="space-y-5">
+                                <!-- Vai trò của bạn -->
+                                <div>
+                                    <label for="user-role" class="block text-sm font-bold text-slate-800 mb-2">
+                                        Vai trò của bạn <span class="text-emergency">*</span>
+                                    </label>
+                                    <select id="user-role" name="userRole" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition">
+                                        <option value="">-- Chọn vai trò của bạn --</option>
+                                        <option value="Học sinh bị bắt nạt">Học sinh đang bị bắt nạt</option>
+                                        <option value="Người chứng kiến">Người chứng kiến sự việc</option>
+                                        <option value="Phụ huynh">Phụ huynh học sinh</option>
+                                        <option value="Giáo viên">Giáo viên / Cán bộ nhà trường</option>
+                                    </select>
+                                    <p id="err-role" class="hidden text-xs font-semibold text-emergency mt-1.5">Vui lòng chọn vai trò của bạn.</p>
+                                </div>
+
+                                <!-- Hình thức bạo lực gặp phải -->
+                                <div>
+                                    <label for="bullying-type" class="block text-sm font-bold text-slate-800 mb-2">
+                                        Hình thức bạo lực gặp phải <span class="text-emergency">*</span>
+                                    </label>
+                                    <select id="bullying-type" name="bullyingType" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition">
+                                        <option value="">-- Chọn hình thức bạo lực --</option>
+                                        <option value="Bạo lực thể chất">Bạo lực thể chất (đánh đập, xô đẩy, phá đồ dùng...)</option>
+                                        <option value="Bạo lực tinh thần / lời nói">Bạo lực tinh thần / lời nói (chế giễu, đe dọa, lăng mạ...)</option>
+                                        <option value="Bạo lực mạng (Cyberbullying)">Bạo lực mạng - Cyberbullying (nói xấu, bôi nhọ trên mạng...)</option>
+                                        <option value="Cô lập xã hội">Cô lập xã hội (tẩy chay, tin đồn thất thiệt...)</option>
+                                        <option value="Nhiều hình thức / Khác">Kết hợp nhiều hình thức hoặc tình huống khác</option>
+                                    </select>
+                                    <p id="err-type" class="hidden text-xs font-semibold text-emergency mt-1.5">Vui lòng chọn hình thức bạo lực liên quan.</p>
+                                </div>
+
+                                <!-- Nội dung chia sẻ -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="share-content" class="block text-sm font-bold text-slate-800">
+                                            Nội dung chia sẻ / phản ánh <span class="text-emergency">*</span>
+                                        </label>
+                                        <span id="char-count" class="text-xs font-medium text-slate-400">0 / 1000 ký tự</span>
+                                    </div>
+                                    <textarea id="share-content" name="shareContent" rows="5" maxlength="1000" required
+                                        placeholder="Hãy mô tả ngắn gọn sự việc bạn đang gặp phải hoặc chứng kiến (thời gian, địa điểm, mức độ ảnh hưởng và điều bạn mong muốn được hỗ trợ)..."
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm sm:text-base placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition resize-y"></textarea>
+                                    <p id="err-content" class="hidden text-xs font-semibold text-emergency mt-1.5">Vui lòng nhập nội dung chia sẻ tối thiểu 15 ký tự để chúng tôi hiểu rõ tình huống của bạn.</p>
+                                </div>
+
+                                <!-- Thông tin liên hệ (không bắt buộc) -->
+                                <div>
+                                    <label for="optional-contact" class="block text-sm font-bold text-slate-800 mb-2">
+                                        Thông tin liên hệ nếu bạn muốn nhận hỗ trợ riêng <span class="text-slate-400 font-normal">(Không bắt buộc)</span>
+                                    </label>
+                                    <input type="text" id="optional-contact" name="optionalContact" maxlength="120"
+                                        placeholder="Ví dụ: Email, Số điện thoại, Zalo hoặc để trống để ẩn danh 100%"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm sm:text-base placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition">
+                                </div>
+
+                                <!-- Ghi chú bảo mật -->
+                                <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-softblue text-xs sm:text-sm text-slate-600">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                    </svg>
+                                    <span>Hệ thống không lưu địa chỉ IP hay thông tin cá nhân nếu bạn không tự nguyện cung cấp. Bạn sẽ nhận được một <strong>mã theo dõi ẩn danh</strong> ngay sau khi gửi.</span>
+                                </div>
+
+                                <!-- Nút gửi -->
+                                <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-base shadow-soft transition-all duration-200 hover:-translate-y-0.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="22" y1="2" x2="11" y2="13"/>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                    </svg>
+                                    <span>Gửi chia sẻ an toàn</span>
+                                </button>
+                            </form>
+
+                            <!-- Hộp thông báo gửi thành công ấm áp (ẩn mặc định) -->
+                            <div id="form-success-box" class="hidden text-center py-6 px-4 rounded-2xl bg-softblue border border-blue-200">
+                                <div class="w-16 h-16 mx-auto rounded-full bg-primary text-white flex items-center justify-center mb-4 shadow-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </div>
+                                <h4 class="text-xl sm:text-2xl font-extrabold text-primary mb-2">
+                                    Cảm ơn bạn đã dũng cảm lên tiếng!
+                                </h4>
+                                <p class="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed mb-5">
+                                    Chia sẻ ẩn danh của bạn đã được ghi nhận an toàn. Hãy luôn nhớ rằng bạn không đơn độc – nếu tình huống đang khẩn cấp, hãy gọi ngay <strong>111</strong>.
+                                </p>
+
+                                <!-- Mã theo dõi ẩn danh giả lập -->
+                                <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 bg-white px-5 py-3.5 rounded-2xl border border-blue-200 shadow-sm mb-6">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Mã theo dõi ẩn danh:</span>
+                                    <span id="tracking-code-display" class="text-lg font-extrabold text-primary tracking-wider font-mono">HDAT-2026-0000</span>
+                                    <button id="copy-code-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-softblue hover:bg-blue-100 text-primary text-xs font-bold transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                        <span id="copy-code-text">Sao chép</span>
+                                    </button>
+                                </div>
+
+                                <div>
+                                    <button id="send-another-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-blue-50 text-primary font-bold text-sm border border-blue-200 transition-colors">
+                                        <span>Gửi thêm một chia sẻ khác</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 8. FOOTER                                                             -->
+    <!-- ===================================================================== -->
+    <footer class="bg-primary text-blue-100 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-blue-800/80">
+                <!-- Logo & Thông điệp lan tỏa -->
+                <div class="md:col-span-6">
+                    <a href="#top" class="inline-flex items-center gap-2.5 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-white text-primary flex items-center justify-center shadow-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="M12 8.5c-1.1-1.3-3-1.1-3.7.4-.6 1.2-.1 2.7 1.1 3.7L12 15l2.6-2.4c1.2-1 1.7-2.5 1.1-3.7-.7-1.5-2.6-1.7-3.7-.4z" fill="currentColor" stroke="none"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-extrabold text-white tracking-tight">Học Đường An Toàn</span>
+                    </a>
+                    <blockquote class="text-base sm:text-lg font-medium text-white/95 italic leading-relaxed max-w-xl mb-4">
+                        “Một lời nói tử tế có thể thay đổi cả một ngày – Một hành động dũng cảm có thể cứu một cuộc đời.”
+                    </blockquote>
+                    <p class="text-sm text-blue-200/90 leading-relaxed max-w-lg">
+                        Dự án truyền thông cộng đồng nhằm nâng cao nhận thức, trang bị kỹ năng phòng chống bạo lực học đường và kết nối hỗ trợ kịp thời cho học sinh, phụ huynh và nhà trường.
+                    </p>
+                </div>
+
+                <!-- Liên kết nhanh -->
+                <div class="md:col-span-3">
+                    <h4 class="text-white font-bold text-base mb-4">Liên kết nhanh</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#phan-loai" class="hover:text-white transition-colors">4 hình thức bạo lực</a></li>
+                        <li><a href="#dau-hieu" class="hover:text-white transition-colors">Dấu hiệu &amp; Hệ quả</a></li>
+                        <li><a href="#ung-pho" class="hover:text-white transition-colors">Cẩm nang ứng phó</a></li>
+                        <li><a href="#trac-nghiem" class="hover:text-white transition-colors">Trắc nghiệm tình huống</a></li>
+                        <li><a href="#tro-giup" class="hover:text-white transition-colors">Gửi chia sẻ ẩn danh</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hỗ trợ khẩn cấp -->
+                <div class="md:col-span-3">
+                    <h4 class="text-white font-bold text-base mb-4">Kênh hỗ trợ khẩn cấp</h4>
+                    <div class="p-4 rounded-2xl bg-blue-900/60 border border-blue-700/70">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1">Tổng đài Quốc gia</p>
+                        <a href="tel:111" class="inline-flex items-center gap-2 text-2xl font-extrabold text-white hover:text-red-300 transition-colors mb-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emergency"></span>
+                            <span>111 (Miễn phí)</span>
+                        </a>
+                        <p class="text-xs text-blue-200 leading-relaxed">
+                            Hỗ trợ bảo vệ trẻ em &amp; tư vấn tâm lý 24/7 trên toàn quốc.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bản quyền -->
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-blue-200/80">
+                <p>&copy; 2026 Dự án cộng đồng <strong class="text-white">Học Đường An Toàn</strong>. Bảo lưu mọi quyền.</p>
+                <p>Chung tay vì thế hệ học sinh hạnh phúc &amp; không bạo lực.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- NÚT QUAY LẠI ĐẦU TRANG (BACK TO TOP)                                  -->
+    <!-- ===================================================================== -->
+    <button id="back-to-top" type="button" aria-label="Quay lại đầu trang"
+        class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-2xl bg-primary hover:bg-primary-dark text-white shadow-soft flex items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"/>
+        </svg>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT THUẦN: MENU, SCROLL REVEAL, TABS, QUIZ, FORM ẨN DANH       -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            try {
+                /* -------------------------------------------------------------
+                 * 1. MENU DI ĐỘNG (HAMBURGER) & HIỆU ỨNG NAVBAR KHI CUỘN
+                 * ----------------------------------------------------------- */
+                const navbar = document.getElementById('navbar');
+                const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                const iconHamburger = document.getElementById('icon-hamburger');
+                const iconClose = document.getElementById('icon-close');
+                const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+                function toggleMobileMenu(forceClose = false) {
+                    const isOpen = !mobileMenu.classList.contains('hidden');
+                    const shouldClose = forceClose || isOpen;
+
+                    if (shouldClose) {
+                        mobileMenu.classList.add('hidden');
+                        iconHamburger.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    } else {
+                        mobileMenu.classList.remove('hidden');
+                        iconHamburger.classList.add('hidden');
+                        iconClose.classList.remove('hidden');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                    }
+                }
+
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.addEventListener('click', function () {
+                        toggleMobileMenu(false);
+                    });
+                }
+
+                mobileLinks.forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        toggleMobileMenu(true);
+                    });
+                });
+
+                /* -------------------------------------------------------------
+                 * 2. NÚT QUAY LẠI ĐẦU TRANG & ĐỔ BÓNG NAVBAR
+                 * ----------------------------------------------------------- */
+                const backToTopBtn = document.getElementById('back-to-top');
+
+                function handleScroll() {
+                    const scrollY = window.scrollY || window.pageYOffset;
+
+                    if (navbar) {
+                        if (scrollY > 12) {
+                            navbar.classList.add('shadow-md');
+                        } else {
+                            navbar.classList.remove('shadow-md');
+                        }
+                    }
+
+                    if (backToTopBtn) {
+                        if (scrollY > 360) {
+                            backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                            backToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                        } else {
+                            backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                            backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                        }
+                    }
+                }
+
+                window.addEventListener('scroll', handleScroll, { passive: true });
+                handleScroll();
+
+                if (backToTopBtn) {
+                    backToTopBtn.addEventListener('click', function () {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+
+                /* -------------------------------------------------------------
+                 * 3. HIỆU ỨNG HIỆN DẦN NHẸ NHÀNG KHI CUỘN TRANG (SCROLL REVEAL)
+                 * ----------------------------------------------------------- */
+                const revealElements = document.querySelectorAll('.reveal');
+
+                if ('IntersectionObserver' in window) {
+                    const revealObserver = new IntersectionObserver(function (entries, observer) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.remove('opacity-0', 'translate-y-6');
+                                entry.target.classList.add('opacity-100', 'translate-y-0');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, {
+                        threshold: 0.12,
+                        rootMargin: '0px 0px -30px 0px'
+                    });
+
+                    revealElements.forEach(function (el) {
+                        revealObserver.observe(el);
+                    });
+                } else {
+                    // Fallback nếu trình duyệt cũ không hỗ trợ IntersectionObserver
+                    revealElements.forEach(function (el) {
+                        el.classList.remove('opacity-0', 'translate-y-6');
+                        el.classList.add('opacity-100', 'translate-y-0');
+                    });
+                }
+
+                /* -------------------------------------------------------------
+                 * 4. CẨM NANG ỨNG PHÓ – CHUYỂN TAB TƯƠNG TÁC
+                 * ----------------------------------------------------------- */
+                const tabButtons = document.querySelectorAll('.tab-btn');
+                const tabPanels = document.querySelectorAll('.tab-panel');
+
+                function switchTab(targetTab) {
+                    tabButtons.forEach(function (btn) {
+                        const isActive = btn.dataset.tab === targetTab;
+                        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+
+                        if (isActive) {
+                            btn.classList.remove('bg-softblue', 'text-primary', 'hover:bg-blue-100');
+                            btn.classList.add('bg-primary', 'text-white', 'shadow-soft');
+                        } else {
+                            btn.classList.remove('bg-primary', 'text-white', 'shadow-soft');
+                            btn.classList.add('bg-softblue', 'text-primary', 'hover:bg-blue-100');
+                        }
+                    });
+
+                    tabPanels.forEach(function (panel) {
+                        const panelId = 'tab-panel-' + targetTab;
+                        if (panel.id === panelId) {
+                            panel.classList.remove('hidden');
+                            panel.classList.add('opacity-0');
+                            requestAnimationFrame(function () {
+                                panel.classList.remove('opacity-0');
+                                panel.classList.add('opacity-100');
+                            });
+                        } else {
+                            panel.classList.add('hidden');
+                            panel.classList.remove('opacity-100');
+                        }
+                    });
+                }
+
+                tabButtons.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        switchTab(btn.dataset.tab);
+                    });
+                });
+
+                /* -------------------------------------------------------------
+                 * 5. MINI QUIZ TÌNH HUỐNG TƯƠNG TÁC (5 CÂU HỎI THỰC TẾ)
+                 * ----------------------------------------------------------- */
+                const quizData = [
+                    {
+                        category: 'Tình huống 1 · Chứng kiến bạo lực thể chất',
+                        question: 'Sau giờ tan học, bạn thấy một nhóm học sinh đang vây quanh xô đẩy và đánh một bạn lớp dưới ở góc sân trường vắng người. Bạn nên làm gì ngay lúc đó?',
+                        options: [
+                            'Lấy điện thoại ra quay video lại để đăng lên mạng xã hội cho mọi người biết.',
+                            'Một mình lao vào đánh trả nhóm học sinh kia để giải cứu bạn lớp dưới.',
+                            'Nhanh chóng chạy đi báo ngay cho thầy cô, bảo vệ trường hoặc rủ thêm nhiều người lớn gần đó đến can thiệp an toàn.',
+                            'Lặng lẽ bỏ đi nhanh vì sợ liên lụy đến bản thân.'
+                        ],
+                        correctIndex: 2,
+                        explanation: 'Báo ngay cho giáo viên, bảo vệ hoặc gọi thêm nhiều người hỗ trợ là cách an toàn và hiệu quả nhất để chấm dứt xô xát mà không tự đặt mình vào nguy hiểm. Tuyệt đối không quay clip phát tán hay thờ ơ bỏ đi.'
+                    },
+                    {
+                        category: 'Tình huống 2 · Bạo lực mạng (Cyberbullying)',
+                        question: 'Bạn phát hiện có một nhóm chat trên mạng xã hội liên tục chế ảnh xấu, bịa đặt tin đồn và bình luận xúc phạm mình. Cách xử lý đúng đắn nhất là gì?',
+                        options: [
+                            'Chụp ảnh màn hình lưu giữ bằng chứng, chặn tài khoản quấy rối, báo cáo vi phạm và chia sẻ ngay với bố mẹ hoặc thầy cô.',
+                            'Tạo tài khoản ảo để chửi bới, công kích lại nhóm người đó cho bõ tức.',
+                            'Xóa hết tài khoản mạng xã hội và giấu kín mọi chuyện vì sợ bị chê cười.',
+                            'Nhắn tin năn nỉ từng người trong nhóm xin họ tha cho mình.'
+                        ],
+                        correctIndex: 0,
+                        explanation: 'Với bạo lực mạng, việc lưu giữ bằng chứng (ảnh chụp màn hình, đường dẫn tài khoản) và báo với người lớn đáng tin cậy là bước quan trọng nhất để chấm dứt hành vi quấy rối và bảo vệ danh dự của bạn.'
+                    },
+                    {
+                        category: 'Tình huống 3 · Cô lập xã hội trong lớp học',
+                        question: 'Một bạn mới chuyển đến lớp bị một vài bạn rủ rê cả lớp tẩy chay, không ai chịu ghép nhóm học tập hay nói chuyện cùng. Nếu là bạn cùng lớp, bạn nên làm gì?',
+                        options: [
+                            'Hùa theo số đông để tránh bị người khác ghét lây.',
+                            'Chủ động bắt chuyện, mời bạn vào nhóm học tập của mình và trao đổi tế nhị với giáo viên chủ nhiệm nếu tình trạng tẩy chay tiếp diễn.',
+                            'Đứng ngoài quan sát, nghĩ rằng đó là chuyện riêng của bạn mới.',
+                            'Khuyên bạn mới tự chuyển sang lớp khác cho đỡ buồn.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Chỉ cần một người bạn chủ động mở lòng và đồng hành, sự cô lập sẽ bị phá vỡ. Thông báo tế nhị với giáo viên chủ nhiệm cũng giúp xây dựng lại tinh thần đoàn kết cho cả lớp.'
+                    },
+                    {
+                        category: 'Tình huống 4 · Vai trò phụ huynh nhận biết dấu hiệu sớm',
+                        question: 'Là phụ huynh, bạn nhận thấy con dạo gần đây hay than đau bụng để xin nghỉ học, thu mình ít nói và cặp sách bị rách bất thường. Phản ứng đầu tiên phù hợp nhất là gì?',
+                        options: [
+                            'Mắng con vì tội lười học và không biết giữ gìn đồ dùng cá nhân.',
+                            'Đến thẳng lớp học tìm các bạn của con để hỏi tội và lớn tiếng cảnh cáo.',
+                            'Kiên nhẫn trò chuyện riêng trong không gian ấm áp, lắng nghe con không phán xét, khẳng định luôn bảo vệ con rồi bình tĩnh phối hợp với nhà trường.',
+                            'Cho rằng trẻ con trêu đùa nhau là bình thường và bảo con tự chịu đựng cho quen.'
+                        ],
+                        correctIndex: 2,
+                        explanation: 'Lắng nghe thấu cảm mà không đổ lỗi giúp con đủ tin tưởng để chia sẻ sự thật. Sau khi nắm rõ thông tin, phối hợp văn minh với nhà trường sẽ giải quyết vấn đề triệt để và an toàn nhất cho con.'
+                    },
+                    {
+                        category: 'Tình huống 5 · Ứng xử với video bạo lực học đường',
+                        question: 'Một người bạn gửi cho bạn đoạn video quay cảnh hai học sinh đánh nhau và rủ bạn chia sẻ lên nhóm lớp để "nhiều người xem". Bạn nên làm gì?',
+                        options: [
+                            'Chia sẻ ngay vào nhóm lớp kèm bình luận hài hước.',
+                            'Lưu về máy để xem riêng nhưng không nhắc nhở người gửi.',
+                            'Từ chối chia sẻ, khuyên bạn gỡ bỏ video vì hành động đó làm tổn thương nạn nhân nghiêm trọng, đồng thời báo thông tin cho nhà trường để xử lý kịp thời.',
+                            'Đăng lên mạng xã hội ở chế độ công khai kèm che mặt một phần.'
+                        ],
+                        correctIndex: 2,
+                        explanation: 'Mỗi lượt chia sẻ video bạo lực là một lần khoét sâu nỗi đau tâm lý cho nạn nhân. Dừng việc lan truyền và báo cáo cho nhà trường là hành động nhân văn và có trách nhiệm.'
+                    }
+                ];
+
+                let currentQuestionIndex = 0;
+                let quizScore = 0;
+                let hasAnsweredCurrent = false;
+
+                const quizContainer = document.getElementById('quiz-container');
+                const quizResult = document.getElementById('quiz-result');
+                const quizStepLabel = document.getElementById('quiz-step-label');
+                const quizScoreLive = document.getElementById('quiz-score-live');
+                const quizProgressBar = document.getElementById('quiz-progress-bar');
+                const quizCategory = document.getElementById('quiz-category');
+                const quizQuestion = document.getElementById('quiz-question');
+                const quizOptions = document.getElementById('quiz-options');
+                const quizFeedback = document.getElementById('quiz-feedback');
+                const quizFeedbackIcon = document.getElementById('quiz-feedback-icon');
+                const quizFeedbackTitle = document.getElementById('quiz-feedback-title');
+                const quizFeedbackText = document.getElementById('quiz-feedback-text');
+                const quizNextBtn = document.getElementById('quiz-next-btn');
+                const quizNextLabel = document.getElementById('quiz-next-label');
+                const quizFinalScore = document.getElementById('quiz-final-score');
+                const quizResultMessage = document.getElementById('quiz-result-message');
+                const quizRestartBtn = document.getElementById('quiz-restart-btn');
+
+                const optionLetters = ['A', 'B', 'C', 'D'];
+
+                function renderQuizQuestion() {
+                    const item = quizData[currentQuestionIndex];
+                    hasAnsweredCurrent = false;
+
+                    // Cập nhật thanh tiến trình
+                    const total = quizData.length;
+                    quizStepLabel.textContent = 'Câu ' + (currentQuestionIndex + 1) + ' / ' + total;
+                    quizScoreLive.textContent = 'Điểm hiện tại: ' + quizScore;
+                    quizProgressBar.style.width = (((currentQuestionIndex + 1) / total) * 100) + '%';
+
+                    // Hiển thị nội dung câu hỏi
+                    quizCategory.textContent = item.category;
+                    quizQuestion.textContent = item.question;
+
+                    // Ẩn feedback & nút tiếp theo
+                    quizFeedback.classList.add('hidden');
+                    quizNextBtn.classList.add('hidden');
+
+                    // Tạo các nút đáp án
+                    quizOptions.innerHTML = '';
+                    item.options.forEach(function (optionText, idx) {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.dataset.index = idx;
+                        btn.className = 'quiz-option-btn w-full text-left p-4 rounded-2xl border-2 border-blue-100 bg-white hover:bg-softblue hover:border-blue-300 transition-all duration-200 flex items-start gap-3.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+
+                        const letterBadge = document.createElement('span');
+                        letterBadge.className = 'option-badge w-8 h-8 rounded-xl bg-softblue text-primary font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 transition-colors';
+                        letterBadge.textContent = optionLetters[idx];
+
+                        const textSpan = document.createElement('span');
+                        textSpan.className = 'text-sm sm:text-base font-medium text-slate-700 leading-relaxed';
+                        textSpan.textContent = optionText;
+
+                        btn.appendChild(letterBadge);
+                        btn.appendChild(textSpan);
+
+                        btn.addEventListener('click', function () {
+                            handleOptionSelect(idx);
+                        });
+
+                        quizOptions.appendChild(btn);
+                    });
+                }
+
+                function handleOptionSelect(selectedIndex) {
+                    if (hasAnsweredCurrent) return;
+                    hasAnsweredCurrent = true;
+
+                    const item = quizData[currentQuestionIndex];
+                    const isCorrect = selectedIndex === item.correctIndex;
+                    if (isCorrect) {
+                        quizScore += 1;
+                        quizScoreLive.textContent = 'Điểm hiện tại: ' + quizScore;
+                    }
+
+                    // Cập nhật trạng thái tất cả các nút đáp án
+                    const buttons = quizOptions.querySelectorAll('.quiz-option-btn');
+                    buttons.forEach(function (btn, idx) {
+                        btn.disabled = true;
+                        btn.classList.remove('hover:bg-softblue', 'hover:border-blue-300');
+                        const badge = btn.querySelector('.option-badge');
+
+                        if (idx === item.correctIndex) {
+                            btn.classList.remove('border-blue-100', 'bg-white');
+                            btn.classList.add('border-emerald-500', 'bg-emerald-50/70');
+                            badge.classList.remove('bg-softblue', 'text-primary');
+                            badge.classList.add('bg-emerald-600', 'text-white');
+                        } else if (idx === selectedIndex && !isCorrect) {
+                            btn.classList.remove('border-blue-100', 'bg-white');
+                            btn.classList.add('border-emergency', 'bg-emergency-light');
+                            badge.classList.remove('bg-softblue', 'text-primary');
+                            badge.classList.add('bg-emergency', 'text-white');
+                        } else {
+                            btn.classList.add('opacity-60');
+                        }
+                    });
+
+                    // Hiển thị giải thích chi tiết ngay lập tức
+                    quizFeedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-amber-50', 'border-amber-200');
+                    if (isCorrect) {
+                        quizFeedback.classList.add('bg-emerald-50', 'border-emerald-200');
+                        quizFeedbackIcon.innerHTML = '<div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>';
+                        quizFeedbackTitle.textContent = 'Chính xác! Cách xử lý rất an toàn và nhân văn.';
+                        quizFeedbackTitle.className = 'font-bold text-emerald-800 mb-1';
+                    } else {
+                        quizFeedback.classList.add('bg-amber-50', 'border-amber-200');
+                        quizFeedbackIcon.innerHTML = '<div class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>';
+                        quizFeedbackTitle.textContent = 'Chưa thật sự phù hợp! Đáp án nên chọn là ' + optionLetters[item.correctIndex] + '.';
+                        quizFeedbackTitle.className = 'font-bold text-amber-900 mb-1';
+                    }
+                    quizFeedbackText.textContent = item.explanation;
+
+                    // Hiển thị nút chuyển tiếp hoặc xem kết quả
+                    quizNextLabel.textContent = (currentQuestionIndex === quizData.length - 1) ? 'Xem kết quả cuối cùng' : 'Câu tiếp theo';
+                    quizNextBtn.classList.remove('hidden');
+                }
+
+                function showQuizResult() {
+                    quizContainer.classList.add('hidden');
+                    quizResult.classList.remove('hidden');
+
+                    const total = quizData.length;
+                    quizFinalScore.textContent = quizScore + ' / ' + total + ' điểm';
+
+                    if (quizScore === total) {
+                        quizResultMessage.textContent = 'Xuất sắc! Bạn nắm rất vững kỹ năng ứng phó an toàn và nhân văn trước bạo lực học đường. Hãy tiếp tục lan tỏa sự tử tế này tới bạn bè xung quanh nhé!';
+                    } else if (quizScore >= 3) {
+                        quizResultMessage.textContent = 'Rất tốt! Bạn đã có nền tảng nhận thức vững vàng về cách bảo vệ bản thân và bạn bè. Bạn có thể xem lại phần Cẩm nang ứng phó để tự tin xử lý mọi tình huống hơn nữa.';
+                    } else {
+                        quizResultMessage.textContent = 'Cảm ơn bạn đã tham gia bài trắc nghiệm! Việc học cách ứng phó với bạo lực học đường là hành trình vô cùng quan trọng. Hãy thử đọc kỹ Cẩm nang ứng phó ở trên và làm lại để ghi nhớ các nguyên tắc an toàn nhé.';
+                    }
+                }
+
+                if (quizNextBtn) {
+                    quizNextBtn.addEventListener('click', function () {
+                        if (currentQuestionIndex < quizData.length - 1) {
+                            currentQuestionIndex += 1;
+                            renderQuizQuestion();
+                        } else {
+                            showQuizResult();
+                        }
+                    });
+                }
+
+                if (quizRestartBtn) {
+                    quizRestartBtn.addEventListener('click', function () {
+                        currentQuestionIndex = 0;
+                        quizScore = 0;
+                        quizResult.classList.add('hidden');
+                        quizContainer.classList.remove('hidden');
+                        renderQuizQuestion();
+                    });
+                }
+
+                // Khởi tạo câu hỏi đầu tiên
+                renderQuizQuestion();
+
+                /* -------------------------------------------------------------
+                 * 6. FORM GỬI CHIA SẺ / PHẢN ÁNH ẨN DANH (VALIDATION + MÃ THEO DÕI)
+                 * ----------------------------------------------------------- */
+                const anonymousForm = document.getElementById('anonymous-form');
+                const userRoleInput = document.getElementById('user-role');
+                const bullyingTypeInput = document.getElementById('bullying-type');
+                const shareContentInput = document.getElementById('share-content');
+                const charCountEl = document.getElementById('char-count');
+
+                const errRole = document.getElementById('err-role');
+                const errType = document.getElementById('err-type');
+                const errContent = document.getElementById('err-content');
+
+                const formSuccessBox = document.getElementById('form-success-box');
+                const trackingCodeDisplay = document.getElementById('tracking-code-display');
+                const copyCodeBtn = document.getElementById('copy-code-btn');
+                const copyCodeText = document.getElementById('copy-code-text');
+                const sendAnotherBtn = document.getElementById('send-another-btn');
+
+                // Đếm ký tự theo thời gian thực
+                if (shareContentInput && charCountEl) {
+                    shareContentInput.addEventListener('input', function () {
+                        charCountEl.textContent = shareContentInput.value.length + ' / 1000 ký tự';
+                        if (shareContentInput.value.trim().length >= 15) {
+                            errContent.classList.add('hidden');
+                            shareContentInput.classList.remove('border-emergency');
+                        }
+                    });
+                }
+
+                if (userRoleInput) {
+                    userRoleInput.addEventListener('change', function () {
+                        if (userRoleInput.value) {
+                            errRole.classList.add('hidden');
+                            userRoleInput.classList.remove('border-emergency');
+                        }
+                    });
+                }
+
+                if (bullyingTypeInput) {
+                    bullyingTypeInput.addEventListener('change', function () {
+                        if (bullyingTypeInput.value) {
+                            errType.classList.add('hidden');
+                            bullyingTypeInput.classList.remove('border-emergency');
+                        }
+                    });
+                }
+
+                // Tạo mã theo dõi ẩn danh giả lập
+                function generateTrackingCode() {
+                    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                    let randomPart = '';
+                    for (let i = 0; i < 4; i++) {
+                        randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+                    }
+                    return 'HDAT-2026-' + randomPart;
+                }
+
+                if (anonymousForm) {
+                    anonymousForm.addEventListener('submit', function (event) {
+                        event.preventDefault();
+                        let isValid = true;
+
+                        // Kiểm tra vai trò
+                        if (!userRoleInput.value.trim()) {
+                            errRole.classList.remove('hidden');
+                            userRoleInput.classList.add('border-emergency');
+                            isValid = false;
+                        } else {
+                            errRole.classList.add('hidden');
+                            userRoleInput.classList.remove('border-emergency');
+                        }
+
+                        // Kiểm tra hình thức bạo lực
+                        if (!bullyingTypeInput.value.trim()) {
+                            errType.classList.remove('hidden');
+                            bullyingTypeInput.classList.add('border-emergency');
+                            isValid = false;
+                        } else {
+                            errType.classList.add('hidden');
+                            bullyingTypeInput.classList.remove('border-emergency');
+                        }
+
+                        // Kiểm tra nội dung chia sẻ (>= 15 ký tự)
+                        if (shareContentInput.value.trim().length < 15) {
+                            errContent.classList.remove('hidden');
+                            shareContentInput.classList.add('border-emergency');
+                            isValid = false;
+                        } else {
+                            errContent.classList.add('hidden');
+                            shareContentInput.classList.remove('border-emergency');
+                        }
+
+                        if (!isValid) return;
+
+                        // Hiển thị hộp xác nhận thành công với mã theo dõi ẩn danh
+                        const trackingCode = generateTrackingCode();
+                        trackingCodeDisplay.textContent = trackingCode;
+                        copyCodeText.textContent = 'Sao chép';
+
+                        anonymousForm.classList.add('hidden');
+                        formSuccessBox.classList.remove('hidden');
+                    });
+                }
+
+                // Sao chép mã theo dõi an toàn bằng execCommand (tương thích iFrame)
+                if (copyCodeBtn) {
+                    copyCodeBtn.addEventListener('click', function () {
+                        try {
+                            const tempInput = document.createElement('textarea');
+                            tempInput.value = trackingCodeDisplay.textContent.trim();
+                            tempInput.setAttribute('readonly', '');
+                            tempInput.style.position = 'fixed';
+                            tempInput.style.opacity = '0';
+                            document.body.appendChild(tempInput);
+                            tempInput.select();
+                            document.execCommand('copy');
+                            document.body.removeChild(tempInput);
+
+                            copyCodeText.textContent = 'Đã sao chép!';
+                            setTimeout(function () {
+                                copyCodeText.textContent = 'Sao chép';
+                            }, 2000);
+                        } catch (copyError) {
+                            copyCodeText.textContent = 'Hãy bôi đen mã';
+                        }
+                    });
+                }
+
+                // Cho phép gửi lại chia sẻ khác
+                if (sendAnotherBtn) {
+                    sendAnotherBtn.addEventListener('click', function () {
+                        anonymousForm.reset();
+                        if (charCountEl) {
+                            charCountEl.textContent = '0 / 1000 ký tự';
+                        }
+                        formSuccessBox.classList.add('hidden');
+                        anonymousForm.classList.remove('hidden');
+                    });
+                }
+            } catch (error) {
+                console.error('Đã xảy ra lỗi khi khởi tạo trang web:', error);
+            }
+        });
+    </script>
+</body>
+</html>
